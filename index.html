@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="D GO AI — a smarter WhatsApp bot experience. Explore features, commands and support.">
+  <title>D GO AI — Smarter WhatsApp Automation</title>
+  <style>
+    :root{
+      --bg:#080d18;--panel:#101a2b;--panel2:#0c1423;--text:#f4f7ff;
+      --muted:#9eabc2;--line:rgba(255,255,255,.1);--cyan:#4de3d1;
+      --blue:#648cff;--purple:#a78bfa;--radius:22px;--max:1160px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(ellipse at 80% 0%,rgba(76,120,255,.16),transparent 34%),radial-gradient(ellipse at 8% 20%,rgba(77,227,209,.10),transparent 30%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    .wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+    .nav{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.06em}
+    .logo{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,var(--cyan),var(--blue));color:#07111b;font-weight:950;box-shadow:0 8px 30px #4de3d133}
+    .brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.19em;font-weight:700;margin-top:-4px}
+    .links{display:flex;align-items:center;gap:28px;color:#c3cde0;font-size:14px}
+    .links a:hover{color:var(--cyan)}
+    .nav-cta,.btn{border:0;border-radius:999px;padding:12px 19px;background:linear-gradient(100deg,var(--cyan),#8ba6ff);color:#07111b;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;transition:.2s;box-shadow:0 8px 25px #4de3d122}
+    .nav-cta:hover,.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+    .menu{display:none;background:transparent;border:1px solid var(--line);color:white;border-radius:12px;padding:8px 11px}
+    .hero{padding:92px 0 78px;display:grid;grid-template-columns:1.12fr .88fr;gap:55px;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid #4de3d14a;background:#4de3d10d;color:var(--cyan);padding:7px 12px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+    .pulse{width:7px;height:7px;background:var(--cyan);border-radius:50%;box-shadow:0 0 0 5px #4de3d122}
+    h1{font-size:clamp(43px,6vw,76px);line-height:1.04;letter-spacing:-.055em;margin:23px 0 20px}
+    .gradient{background:linear-gradient(100deg,#fff 12%,var(--cyan) 55%,#9baeff 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lead{font-size:18px;color:var(--muted);max-width:590px}
+    .actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+    .btn.secondary{background:transparent;color:var(--text);border:1px solid var(--line);box-shadow:none}
+    .micro{font-size:12px;color:#8290a8;margin-top:19px}
+    .visual{position:relative;min-height:430px;display:grid;place-items:center}
+    .orb{position:absolute;width:330px;height:330px;border-radius:50%;background:linear-gradient(135deg,#4de3d1,#557dff 58%,#a78bfa);filter:blur(1px);opacity:.16}
+    .device{position:relative;width:min(100%,390px);border:1px solid #ffffff24;border-radius:28px;padding:18px;background:linear-gradient(145deg,#17243a,#0b1220);box-shadow:0 30px 90px #0008,0 0 70px #648cff18;transform:rotate(2deg)}
+    .device-top{display:flex;align-items:center;gap:10px;padding:4px 2px 15px;border-bottom:1px solid var(--line)}
+    .avatar{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),var(--blue));display:grid;place-items:center;color:#07111b;font-weight:900}
+    .device-top b{font-size:13px}.device-top small{display:block;color:#8e9bb2;font-size:11px}
+    .online{margin-left:auto;color:var(--cyan);font-size:11px}
+    .chat{padding:20px 2px 4px;display:grid;gap:13px}
+    .bubble{max-width:86%;padding:12px 14px;border-radius:15px;font-size:13px}
+    .incoming{background:#1b2940;color:#e9efff;border-top-left-radius:4px}
+    .outgoing{justify-self:end;background:linear-gradient(120deg,#245b68,#344d83);border-top-right-radius:4px}
+    .time{display:block;text-align:right;color:#a9b9d0;font-size:9px;margin-top:5px}
+    .typing{color:#8c9ab1;font-size:11px}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:35px;max-width:560px}
+    .stat{border-left:2px solid var(--cyan);padding-left:13px}.stat b{font-size:21px;display:block}.stat span{font-size:11px;color:var(--muted)}
+    section{padding:75px 0}
+    .section-head{text-align:center;max-width:670px;margin:0 auto 38px}
+    .kicker{color:var(--cyan);font-size:11px;font-weight:850;letter-spacing:.18em;text-transform:uppercase}
+    h2{font-size:clamp(30px,4vw,45px);letter-spacing:-.04em;line-height:1.12;margin:12px 0}
+    .section-head p{color:var(--muted);margin:0}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .card{padding:25px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,#121e31bb,#0c1422cc);transition:.2s}
+    .card:hover{transform:translateY(-4px);border-color:#4de3d155}
+    .ico{width:43px;height:43px;border-radius:14px;display:grid;place-items:center;background:#4de3d116;color:var(--cyan);font-size:20px;margin-bottom:17px}
+    .card h3{margin:0 0 8px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:14px}
+    .commands{display:grid;grid-template-columns:.8fr 1.2fr;gap:35px;align-items:start}
+    .command-list{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#0d1625}
+    .cmd{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 19px;border-bottom:1px solid var(--line)}
+    .cmd:last-child{border:0}.cmd code{color:var(--cyan);font-weight:800}.cmd span{font-size:12px;color:var(--muted);text-align:right}
+    .note{color:var(--muted);font-size:14px}
+    .banner{padding:42px;border:1px solid #4de3d13b;border-radius:28px;background:radial-gradient(ellipse at 100% 0%,#648cff25,transparent 50%),linear-gradient(120deg,#112b35,#111a30);display:flex;align-items:center;justify-content:space-between;gap:25px}
+    .banner h2{margin:0 0 9px}.banner p{margin:0;color:var(--muted)}
+    .faq{max-width:800px;margin:auto;display:grid;gap:10px}
+    details{border:1px solid var(--line);background:#101a2b99;border-radius:15px;padding:17px 19px}
+    summary{cursor:pointer;font-weight:750}details p{color:var(--muted);font-size:14px;margin:12px 0 0}
+    footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+    .foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    .toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#e8fff9;color:#08201d;padding:11px 17px;border-radius:12px;font-weight:750;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:5}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:800px){.hero{grid-template-columns:1fr;padding:65px 0 45px;gap:20px}.visual{min-height:380px}.grid{grid-template-columns:repeat(2,1fr)}.commands{grid-template-columns:1fr}.links{display:none;position:absolute;top:78px;left:0;right:0;background:#0b1321;padding:20px 7%;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;z-index:4}.links.open{display:flex}.menu{display:block}.nav-cta{display:none}.banner{align-items:flex-start;flex-direction:column}}
+    @media(max-width:520px){.wrap{width:min(100% - 28px,var(--max))}.grid{grid-template-columns:1fr}.stats{gap:8px}.stat b{font-size:18px}.visual{min-height:345px}.device{padding:14px}.banner{padding:27px}.hero{padding-top:55px}section{padding:58px 0}}
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#home"><span class="logo">D</span><span>D GO AI<small>SMART WHATSAPP EXPERIENCE</small></span></a>
+      <div class="links" id="navLinks">
+        <a href="#features">Features</a><a href="#commands">Commands</a><a href="#about">About</a><a href="#faq">FAQ</a>
+      </div>
+      <a class="nav-cta" href="#get-started">Get Started ↗</a>
+      <button class="menu" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="wrap hero" id="home">
+      <div>
+        <div class="eyebrow"><span class="pulse"></span> Your smart assistant is here</div>
+        <h1>Make WhatsApp<br><span class="gradient">work smarter.</span></h1>
+        <p class="lead">Meet D GO AI — a smarter bot experience designed to make everyday tasks simpler, faster and more convenient.</p>
+        <div class="actions">
+          <a class="btn" href="#get-started">Explore D GO AI <span>↗</span></a>
+          <a class="btn secondary" href="#features">Discover Features</a>
+        </div>
+        <p class="micro">Simple to use · Built for convenience · Always evolving</p>
+        <div class="stats">
+          <div class="stat"><b>AI</b><span>Smart assistance</span></div>
+          <div class="stat"><b>24/7*</b><span>Service goal</span></div>
+          <div class="stat"><b>Fast</b><span>Easy commands</span></div>
+        </div>
+      </div>
+      <div class="visual" aria-label="Illustration of a WhatsApp bot conversation">
+        <div class="orb"></div>
+        <div class="device">
+          <div class="device-top"><div class="avatar">D</div><div><b>D GO AI Assistant</b><small>Automated assistant</small></div><span class="online">● ONLINE*</span></div>
+          <div class="chat">
+            <div class="bubble incoming">Hello! 👋 Welcome to D GO AI. How can I help you today?</div>
+            <div class="bubble outgoing">Can you help me with a task?</div>
+            <div class="bubble incoming">Of course! Send a command and I'll guide you through it. ✨<span class="time">Delivered</span></div>
+            <div class="typing">D GO AI is ready to assist…</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="wrap">
+        <div class="section-head"><div class="kicker">What makes it useful</div><h2>More than a regular bot.</h2><p>A clean, helpful experience built around useful tools, simple commands and easy access.</p></div>
+        <div class="grid">
+          <article class="card"><div class="ico">✦</div><h3>AI Assistance</h3><p>Get help with supported AI-powered tasks through a simple chat experience.</p></article>
+          <article class="card"><div class="ico">⚡</div><h3>Quick Commands</h3><p>Use easy-to-remember commands to access available bot features.</p></article>
+          <article class="card"><div class="ico">🎧</div><h3>Media Utilities</h3><p>Access supported media-related tools and utilities from your chat.</p></article>
+          <article class="card"><div class="ico">🛠</div><h3>Useful Tools</h3><p>A growing collection of practical tools designed to save time.</p></article>
+          <article class="card"><div class="ico">🔄</div><h3>Regular Improvements</h3><p>New features and refinements can be introduced as the service develops.</p></article>
+          <article class="card"><div class="ico">💬</div><h3>Simple Experience</h3><p>No complicated dashboard needed for everyday chat-based interactions.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="commands">
+      <div class="wrap commands">
+        <div><div class="kicker">Get things done</div><h2>Simple commands.<br><span class="gradient">Useful results.</span></h2><p class="note">Here are example command labels for the website. Replace them with the exact commands supported by your bot before publishing.</p></div>
+        <div class="command-list">
+          <div class="cmd"><code>.menu</code><span>View available commands</span></div>
+          <div class="cmd"><code>.ai</code><span>Ask the AI assistant</span></div>
+          <div class="cmd"><code>.help</code><span>Get help using the bot</span></div>
+          <div class="cmd"><code>.owner</code><span>Contact the bot owner</span></div>
+          <div class="cmd"><code>.ping</code><span>Check bot response</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="banner">
+          <div><div class="kicker">Meet D GO AI</div><h2>Your chat. Your tools. One assistant.</h2><p>Designed to make your WhatsApp experience more useful and convenient.</p></div>
+          <a class="btn" href="#get-started">Let's get started ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <div class="section-head"><div class="kicker">Need to know</div><h2>Frequently asked questions</h2></div>
+        <div class="faq">
+          <details><summary>Is D GO AI free to use?</summary><p>Some features may be free, while availability and limits depend on the bot service configuration. Check the official bot information for current details.</p></details>
+          <details><summary>Does this website host the WhatsApp bot?</summary><p>No. This is a static information website. The WhatsApp bot must run separately on a supported server or hosting platform.</p></details>
+          <details><summary>Will the website stay online 24/7?</summary><p>Static hosting platforms can serve this website continuously, subject to their service terms and availability. This does not guarantee that the separate bot process is online.</p></details>
+          <details><summary>How do I get support?</summary><p>Use the official support or WhatsApp link configured by the site owner.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section id="get-started" style="padding-top:20px">
+      <div class="wrap" style="text-align:center">
+        <div class="kicker">Ready when you are</div><h2>Start with D GO AI.</h2>
+        <p class="note">Add your official WhatsApp bot link below to let visitors connect.</p>
+        <div class="actions" style="justify-content:center"><a class="btn" id="whatsappLink" href="#" target="_blank" rel="noopener">Connect on WhatsApp ↗</a><button class="btn secondary" id="copyContact">Copy contact link</button></div>
+        <p class="micro">Replace the placeholder WhatsApp link in the script before publishing.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap foot"><span>© <span id="year"></span> D GO AI. All rights reserved.</span><span>Built for a smarter chat experience.</span></div></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite">Link copied!</div>
+
+  <script>
+    // SETUP: Replace this with your real WhatsApp bot / contact URL.
+    const WHATSAPP_URL = "https://wa.me/947XXXXXXXX";
+
+    const link = document.getElementById("whatsappLink");
+    const copyButton = document.getElementById("copyContact");
+    const toast = document.getElementById("toast");
+    const menuButton = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    link.href = WHATSAPP_URL;
+    copyButton.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(WHATSAPP_URL);
+        toast.textContent = "WhatsApp link copied!";
+      } catch {
+        toast.textContent = "Please copy the WhatsApp link from the setup section.";
+      }
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2200);
+    });
+    menuButton.addEventListener("click", () => {
+      const open = navLinks.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(open));
+      menuButton.textContent = open ? "✕" : "☰";
+    });
+    navLinks.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.textContent = "☰";
+    }));
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
